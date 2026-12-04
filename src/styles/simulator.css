@@ -1,0 +1,359 @@
+/* ---------- simulador ---------- */
+
+.sim {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.sim__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.notice {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid #ecdcb8;
+  background: var(--warning-bg);
+  font-size: 12.5px;
+  color: var(--warning);
+}
+
+.notice .link-button {
+  color: var(--warning);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-height: 120px;
+  margin: 0;
+  padding: var(--space-4);
+  overflow: auto;
+  list-style: none;
+  background: var(--surface-3);
+}
+
+.chat--empty {
+  justify-content: center;
+}
+
+.chat__empty {
+  align-self: center;
+  color: var(--ink-3);
+  font-size: 13px;
+  text-align: center;
+}
+
+.msg {
+  max-width: 88%;
+  animation: msg-in 140ms var(--ease-out);
+}
+
+.msg__text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.msg--bot {
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.msg--bot .msg__text,
+.msg--user .msg__text {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  line-height: 1.45;
+}
+
+.msg--bot .msg__text {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.msg--user {
+  align-self: flex-end;
+}
+
+.msg--user .msg__text {
+  background: var(--user-bubble);
+}
+
+.msg--trace {
+  align-self: stretch;
+  max-width: none;
+  padding-left: var(--space-2);
+  border-left: 2px solid var(--line-2);
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.msg--system {
+  align-self: center;
+  max-width: 100%;
+}
+
+.msg--system .msg__text {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.msg--error .msg__text {
+  border-color: var(--error-line);
+  background: var(--error-bg);
+  color: var(--error);
+  text-align: left;
+}
+
+.msg--error svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reply {
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--ink-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.reply:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.composer__label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.composer__row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.composer--step,
+.composer--done {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.composer__hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.vars {
+  flex: none;
+  max-height: 34%;
+  overflow: auto;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.vars__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vars__count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-3);
+  color: var(--ink-2);
+  font-size: 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.vars__empty {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.vars__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vars__table thead th {
+  padding: 0 0 4px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-align: left;
+}
+
+.vars__table tbody th,
+.vars__table td {
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.vars__table tbody th {
+  width: 38%;
+  padding-right: var(--space-2);
+  font-weight: 500;
+}
+
+.vars__table tr.is-changed th::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  vertical-align: middle;
+}
+
+/* ---------- problemas ---------- */
+
+.problems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.problems--empty {
+  flex-direction: row;
+  align-items: flex-start;
+  color: var(--k-buttons);
+}
+
+.problems--empty p {
+  color: var(--ink-2);
+}
+
+.problems__summary {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.problems__tip {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.problems__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.problem:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.problem__icon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.problem--error .problem__icon {
+  color: var(--error);
+}
+
+.problem--warning .problem__icon {
+  color: var(--warning);
+}
+
+.problem__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.problem__where {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.problem__message {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,284 @@
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+
+/* ---------- barra superior ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand__mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  fill: var(--ink);
+}
+
+.brand__a {
+  fill: var(--canvas);
+}
+
+.brand__b {
+  fill: #7fb3ad;
+}
+
+.brand__link {
+  fill: none;
+  stroke: var(--canvas);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.brand__text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand__app {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand__flow {
+  overflow: hidden;
+  color: var(--ink-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.brand__flow::before {
+  content: '/';
+  margin-right: 10px;
+  color: var(--line-2);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.save-state {
+  margin-left: var(--space-2);
+  font-size: 12.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.save-state--error {
+  color: var(--error);
+  font-weight: 500;
+}
+
+/* ---------- área de trabajo ---------- */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  min-height: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.panel__tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.panel__tablist {
+  display: flex;
+  flex: 1;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: -1px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.tab__badge {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.tab__badge--error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.panel__toggle {
+  display: none;
+  align-self: center;
+  margin-right: var(--space-1);
+}
+
+.panel__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.panel__body--simulator {
+  display: flex;
+  overflow: hidden;
+}
+
+/* ---------- pantallas medianas y móviles ---------- */
+
+@media (max-width: 1180px) {
+  .save-state {
+    display: none;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .panel {
+    height: 50dvh;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .panel.is-collapsed {
+    height: auto;
+  }
+
+  .panel.is-collapsed .panel__body {
+    display: none;
+  }
+
+  .panel__toggle {
+    display: inline-flex;
+  }
+
+  .brand__flow {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .brand__app {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .btn--compact .btn__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .btn--compact {
+    width: 40px;
+    padding: 0;
+  }
+
+  .topbar__actions {
+    gap: var(--space-1);
+  }
+
+  .menu__list {
+    position: fixed;
+    top: 60px;
+    left: var(--space-2);
+    right: var(--space-2);
+    min-width: 0;
+  }
+
+  .input {
+    min-height: 40px;
+    font-size: 16px;
+  }
+
+  .input--code {
+    font-size: 15px;
+  }
+}

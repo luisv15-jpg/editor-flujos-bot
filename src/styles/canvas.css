@@ -1,0 +1,475 @@
+.canvas {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--canvas);
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.5px);
+  background-size: var(--grid) var(--grid);
+  background-position: var(--grid-x) var(--grid-y);
+  cursor: default;
+  touch-action: none;
+  user-select: none;
+}
+
+.canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+.canvas__world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/* ---------- conexiones ---------- */
+
+.edges {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.edge__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.edge__line {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  transition: stroke 120ms var(--ease-out), stroke-width 120ms var(--ease-out);
+}
+
+.edge:hover .edge__line {
+  stroke: var(--ink-2);
+  stroke-width: 2.75;
+}
+
+.edge.is-traversed .edge__line {
+  stroke: var(--ink);
+  stroke-width: 2.25;
+  stroke-dasharray: 7 5;
+}
+
+.edge.is-selected .edge__line {
+  stroke: var(--ink);
+  stroke-width: 3.25;
+  stroke-dasharray: none;
+}
+
+.edge__draft {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.edge-chip {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 10px 0 8px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.edge-chip:hover {
+  background: var(--surface-3);
+}
+
+/* ---------- nodos ---------- */
+
+.node--start,
+.node--end,
+.kind-tag--start,
+.kind-tag--end,
+.kind-icon--end {
+  --kind: var(--k-start);
+  --kind-bg: var(--k-start-bg);
+}
+
+.node--message,
+.kind-tag--message,
+.kind-icon--message {
+  --kind: var(--k-message);
+  --kind-bg: var(--k-message-bg);
+}
+
+.node--buttons,
+.kind-tag--buttons,
+.kind-icon--buttons {
+  --kind: var(--k-buttons);
+  --kind-bg: var(--k-buttons-bg);
+}
+
+.node--capture,
+.kind-tag--capture,
+.kind-icon--capture {
+  --kind: var(--k-capture);
+  --kind-bg: var(--k-capture-bg);
+}
+
+.node--condition,
+.kind-tag--condition,
+.kind-icon--condition {
+  --kind: var(--k-condition);
+  --kind-bg: var(--k-condition-bg);
+}
+
+.node--assign,
+.kind-tag--assign,
+.kind-icon--assign {
+  --kind: var(--k-assign);
+  --kind-bg: var(--k-assign-bg);
+}
+
+.node--handoff,
+.kind-tag--handoff,
+.kind-icon--handoff {
+  --kind: var(--k-handoff);
+  --kind-bg: var(--k-handoff-bg);
+}
+
+.kind-icon {
+  color: var(--kind);
+}
+
+/* El borde va como sombra de 1 px: no ocupa espacio y los puertos caen justo donde dice la geometría. */
+.node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-2);
+  cursor: grab;
+  transition: box-shadow 120ms var(--ease-out);
+}
+
+.node::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--kind);
+}
+
+.node:hover {
+  box-shadow: 0 0 0 1px var(--ink-3);
+}
+
+.node.is-selected {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.node.is-current {
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px rgb(31 42 46 / 0.14);
+}
+
+.node.is-drop-target {
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 6px var(--kind-bg);
+}
+
+.node.is-dragging {
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--ink), 0 6px 16px rgb(31 42 46 / 0.14);
+  cursor: grabbing;
+}
+
+.node:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.node__status {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.node__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 32px;
+  padding: 3px 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--kind);
+}
+
+.node__icon {
+  flex: none;
+}
+
+.node__kind {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.node__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+
+.node__flag--error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.node__flag--warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.node__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+  height: 64px;
+  padding: 7px 12px 6px;
+  overflow: hidden;
+}
+
+.node__title {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.node__text,
+.node__code {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 12.5px;
+  line-height: 17px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.node__text--one {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.node__text.is-empty {
+  color: var(--ink-3);
+}
+
+.node__code {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.node__code--two {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.node__ports {
+  list-style: none;
+}
+
+.node__port-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 32px;
+  padding: 0 16px 0 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.node__port-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- puertos ---------- */
+
+.port {
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  background: var(--surface);
+  transform: translate(50%, -50%);
+}
+
+/* Área de toque más grande que el círculo visible. */
+.port::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.port--in {
+  left: 0;
+  top: 16px;
+  transform: translate(-50%, -50%);
+}
+
+.port--out {
+  right: 0;
+  cursor: crosshair;
+}
+
+.node__head .port--out {
+  top: 16px;
+}
+
+.node__port-row .port--out {
+  top: 50%;
+}
+
+.port--out.is-connected {
+  border-color: var(--ink-2);
+  background: var(--ink-2);
+}
+
+.port--out:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.is-linking .node {
+  cursor: copy;
+}
+
+.is-linking .port--in {
+  border-color: var(--ink);
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- controles y ayudas ---------- */
+
+.canvas-controls {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.btn--zoom {
+  min-width: 56px;
+  padding: 0 var(--space-1);
+  background: none;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.btn--zoom:hover {
+  background: var(--surface-3);
+}
+
+.canvas__hint {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 10;
+  max-width: calc(100% - 260px);
+  padding: 6px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.canvas__hint--touch {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 560px) {
+  .canvas__hint--mouse {
+    display: none;
+  }
+
+  .canvas__hint--touch {
+    display: inline;
+  }
+}
+
+@media (max-width: 860px) {
+  .canvas__hint {
+    top: var(--space-2);
+    bottom: auto;
+    left: var(--space-2);
+    max-width: calc(100% - 16px);
+  }
+
+  .canvas-controls {
+    right: var(--space-2);
+    bottom: var(--space-2);
+  }
+
+  .toast-region {
+    bottom: 64px;
+  }
+}
